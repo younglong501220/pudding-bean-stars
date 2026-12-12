@@ -8,7 +8,7 @@ import { soundEngine } from './audio/soundEngine';
 import { Star, Volume2, VolumeX, Music, RotateCcw, HelpCircle, UserCheck } from 'lucide-react';
 
 export default function App() {
-  const [playerCharacter, setPlayerCharacter] = useState<CharacterType>('bubu');
+  const [playerCharacter, setPlayerCharacter] = useState<CharacterType>('bean');
   const [starsCollected, setStarsCollected] = useState(0);
   const [totalStars, setTotalStars] = useState(9);
   const [altitude, setAltitude] = useState(0);
@@ -56,7 +56,7 @@ export default function App() {
   };
 
   const handleSwitchCharacter = () => {
-    setPlayerCharacter(prev => (prev === 'bubu' ? 'yier' : 'bubu'));
+    setPlayerCharacter(prev => (prev === 'bean' ? 'pudding' : 'bean'));
     handleRestart();
   };
 
@@ -84,7 +84,7 @@ export default function App() {
         {/* Zone 1: Single text element wordmark */}
         <div className="flex items-center gap-2">
           <span className="text-base sm:text-lg font-extrabold tracking-tight text-[#5c4033] whitespace-nowrap">
-            一二布布 · 摘星大冒險
+            布丁與豆豆 · 摘星大冒險
           </span>
         </div>
 
@@ -127,7 +127,7 @@ export default function App() {
           >
             <UserCheck className="w-3.5 h-3.5 text-amber-600" />
             <span className="hidden md:inline">主角:</span>
-            <span className="font-bold text-amber-900">{playerCharacter === 'bubu' ? '布布 🐻' : '一二 🐼'}</span>
+            <span className="font-bold text-amber-900">{playerCharacter === 'bean' ? '豆豆 🦝' : '布丁 🐰'}</span>
           </button>
 
           {/* BGM Toggle */}

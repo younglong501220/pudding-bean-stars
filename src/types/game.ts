@@ -1,4 +1,4 @@
-export type CharacterType = 'bubu' | 'yier';
+export type CharacterType = 'bean' | 'pudding';
 
 export interface Platform {
   x: number;

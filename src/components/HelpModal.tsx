@@ -23,7 +23,7 @@ export const HelpModal: React.FC<HelpModalProps> = ({ onClose }) => {
           </div>
           <div>
             <h3 className="font-bold text-base text-[#5c4033]">遊戲玩法與指南</h3>
-            <p className="text-[11px] text-[#8c7365]">一二布布：摘星大冒險</p>
+            <p className="text-[11px] text-[#8c7365]">布丁與豆豆：摘星大冒險</p>
           </div>
         </div>
 
@@ -60,7 +60,7 @@ export const HelpModal: React.FC<HelpModalProps> = ({ onClose }) => {
               <span>零外部依賴純原生合成</span>
             </h4>
             <p className="text-slate-600">
-              所有布布與一二的毛茸茸表情、星星與雲海均由 HTML5 Canvas 即時動態繪製；跳躍、吃星、微風與八音盒背景音樂均由瀏覽器 Web Audio API 自動合成，純淨輕巧！
+              所有豆豆與布丁的毛茸茸表情、星星與雲海均由 HTML5 Canvas 即時動態繪製；跳躍、吃星、微風與八音盒背景音樂均由瀏覽器 Web Audio API 自動合成，純淨輕巧！
             </p>
           </div>
         </div>

@@ -9,42 +9,42 @@ export const TouchControls: React.FC = () => {
   const handleLeftDown = (e: React.TouchEvent | React.MouseEvent) => {
     e.preventDefault();
     setActiveLeft(true);
-    const fn = (window as unknown as { _bubuTouchLeft?: (v: boolean) => void })._bubuTouchLeft;
+    const fn = (window as unknown as { _starTouchLeft?: (v: boolean) => void })._starTouchLeft;
     if (fn) fn(true);
   };
 
   const handleLeftUp = (e: React.TouchEvent | React.MouseEvent) => {
     e.preventDefault();
     setActiveLeft(false);
-    const fn = (window as unknown as { _bubuTouchLeft?: (v: boolean) => void })._bubuTouchLeft;
+    const fn = (window as unknown as { _starTouchLeft?: (v: boolean) => void })._starTouchLeft;
     if (fn) fn(false);
   };
 
   const handleRightDown = (e: React.TouchEvent | React.MouseEvent) => {
     e.preventDefault();
     setActiveRight(true);
-    const fn = (window as unknown as { _bubuTouchRight?: (v: boolean) => void })._bubuTouchRight;
+    const fn = (window as unknown as { _starTouchRight?: (v: boolean) => void })._starTouchRight;
     if (fn) fn(true);
   };
 
   const handleRightUp = (e: React.TouchEvent | React.MouseEvent) => {
     e.preventDefault();
     setActiveRight(false);
-    const fn = (window as unknown as { _bubuTouchRight?: (v: boolean) => void })._bubuTouchRight;
+    const fn = (window as unknown as { _starTouchRight?: (v: boolean) => void })._starTouchRight;
     if (fn) fn(false);
   };
 
   const handleJumpDown = (e: React.TouchEvent | React.MouseEvent) => {
     e.preventDefault();
     setActiveJump(true);
-    const fn = (window as unknown as { _bubuTouchJump?: () => void })._bubuTouchJump;
+    const fn = (window as unknown as { _starTouchJump?: () => void })._starTouchJump;
     if (fn) fn();
   };
 
   const handleJumpUp = (e: React.TouchEvent | React.MouseEvent) => {
     e.preventDefault();
     setActiveJump(false);
-    const fn = (window as unknown as { _bubuTouchJumpEnd?: () => void })._bubuTouchJumpEnd;
+    const fn = (window as unknown as { _starTouchJumpEnd?: () => void })._starTouchJumpEnd;
     if (fn) fn();
   };
 

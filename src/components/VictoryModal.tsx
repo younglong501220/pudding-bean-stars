@@ -28,15 +28,15 @@ export const VictoryModal: React.FC<VictoryModalProps> = ({
   };
 
   const handleCopyBlessing = () => {
-    const text = `🌟 我在《一二布布：摘星大冒險》耗時 ${formatTime(elapsedSeconds)} 收集了 ${starsCollected}/${totalStars} 顆星星！\n布布與一二在星空月亮上相聚囉，祝你今天也元氣滿滿、天天開心！❤️✨`;
+    const text = `🌟 我在《布丁與豆豆：摘星大冒險》耗時 ${formatTime(elapsedSeconds)} 收集了 ${starsCollected}/${totalStars} 顆星星！\n布布與一二在星空月亮上相聚囉，祝你今天也元氣滿滿、天天開心！❤️✨`;
     navigator.clipboard.writeText(text).then(() => {
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
     }).catch(() => {});
   };
 
-  const protagonistName = playerCharacter === 'bubu' ? '布布' : '一二';
-  const partnerName = playerCharacter === 'bubu' ? '一二' : '布布';
+  const protagonistName = playerCharacter === 'bean' ? '豆豆' : '布丁';
+  const partnerName = playerCharacter === 'bean' ? '布丁' : '豆豆';
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in">
@@ -51,30 +51,20 @@ export const VictoryModal: React.FC<VictoryModalProps> = ({
           <span>圓滿通關 · 甜蜜重逢</span>
         </div>
 
-        {/* Animated Cute Characters Duo - 參照原版貼圖 */}
+        {/* Animated cute characters duo */}
         <div className="my-3 flex items-center justify-center gap-3 py-2">
-          {/* Bubu (奶茶色小棕熊) */}
+          {/* Bean the tanuki */}
           <div className="relative flex flex-col items-center animate-bounce duration-1000">
-            <div className="w-14 h-12 bg-[#cda387] rounded-2xl relative shadow-md flex items-center justify-center border-2 border-[#3a2217]">
-              {/* Ears */}
-              <div className="absolute -top-2 -left-1.5 w-4 h-4 bg-[#cda387] rounded-full border-2 border-[#3a2217] flex items-center justify-center">
-                <div className="w-1.5 h-1.5 bg-[#b5856b] rounded-full" />
+            <div className="w-14 h-12 bg-[#a9825c] rounded-2xl relative shadow-md flex items-center justify-center border-2 border-[#3a2217]">
+              <div className="absolute -top-3 left-0 w-0 h-0 border-l-[7px] border-r-[7px] border-b-[12px] border-l-transparent border-r-transparent border-b-[#3a2217]" />
+              <div className="absolute -top-3 right-0 w-0 h-0 border-l-[7px] border-r-[7px] border-b-[12px] border-l-transparent border-r-transparent border-b-[#3a2217]" />
+              <div className="flex gap-1.5">
+                <div className="w-5 h-3.5 bg-[#5b4332] rounded-full flex items-center justify-center"><div className="w-1.5 h-1.5 bg-[#fdf6e3] rounded-full" /></div>
+                <div className="w-5 h-3.5 bg-[#5b4332] rounded-full flex items-center justify-center"><div className="w-1.5 h-1.5 bg-[#fdf6e3] rounded-full" /></div>
               </div>
-              <div className="absolute -top-2 -right-1.5 w-4 h-4 bg-[#cda387] rounded-full border-2 border-[#3a2217] flex items-center justify-center">
-                <div className="w-1.5 h-1.5 bg-[#b5856b] rounded-full" />
-              </div>
-              {/* Peach Blush Circles */}
-              <div className="absolute bottom-2 left-1 w-3 h-3 bg-[#f6b876] rounded-full" />
-              <div className="absolute bottom-2 right-1 w-3 h-3 bg-[#f6b876] rounded-full" />
-              {/* Two simple dot eyes */}
-              <div className="flex gap-4">
-                <div className="w-1.5 h-1.5 bg-[#3a2217] rounded-full" />
-                <div className="w-1.5 h-1.5 bg-[#3a2217] rounded-full" />
-              </div>
-              {/* Cute mouth */}
-              <div className="absolute bottom-2.5 text-[9px] font-bold text-[#3a2217] leading-none">ω</div>
+              <div className="absolute bottom-1 w-5 h-3 bg-[#f3e3c8] rounded-full flex items-start justify-center"><div className="w-1.5 h-1 bg-[#2b1d14] rounded-full mt-0.5" /></div>
             </div>
-            <span className="text-[11px] font-bold text-amber-900 mt-1">布布</span>
+            <span className="text-[11px] font-bold text-amber-900 mt-1">豆豆</span>
           </div>
 
           {/* Central Heart Star */}
@@ -83,26 +73,20 @@ export const VictoryModal: React.FC<VictoryModalProps> = ({
             <span className="text-[10px] text-pink-600 font-bold mt-0.5">最喜歡你！</span>
           </div>
 
-          {/* Yier / Dudu (純白無黑眼圈小熊貓) */}
+          {/* Pudding the bunny */}
           <div className="relative flex flex-col items-center animate-bounce duration-1000 delay-150">
-            <div className="w-14 h-12 bg-white rounded-2xl relative shadow-md flex items-center justify-center border-2 border-[#3a2217]">
-              {/* Solid dark ears */}
-              <div className="absolute -top-2 -left-1.5 w-4 h-4 bg-[#2c1c14] rounded-full border-2 border-[#3a2217]" />
-              <div className="absolute -top-2 -right-1.5 w-4 h-4 bg-[#2c1c14] rounded-full border-2 border-[#3a2217]" />
-              {/* Watermelon Pink Blush Circles */}
-              <div className="absolute bottom-2 left-1 w-3 h-3 bg-[#f99fad] rounded-full" />
-              <div className="absolute bottom-2 right-1 w-3 h-3 bg-[#f99fad] rounded-full" />
-              {/* Two simple dot eyes */}
+            <div className="w-14 h-12 bg-[#fff8ec] rounded-2xl relative shadow-md flex items-center justify-center border-2 border-[#3a2217]">
+              <div className="absolute -top-6 left-2 w-3 h-7 bg-[#fff8ec] rounded-full border-2 border-[#3a2217] flex justify-center pt-1"><div className="w-1 h-4 bg-[#fbcfe8] rounded-full" /></div>
+              <div className="absolute -top-6 right-2 w-3 h-7 bg-[#fff8ec] rounded-full border-2 border-[#3a2217] flex justify-center pt-1"><div className="w-1 h-4 bg-[#fbcfe8] rounded-full" /></div>
+              <div className="absolute bottom-2 left-1 w-3 h-3 bg-[#fda4af] rounded-full" />
+              <div className="absolute bottom-2 right-1 w-3 h-3 bg-[#fda4af] rounded-full" />
               <div className="flex gap-4">
                 <div className="w-1.5 h-1.5 bg-[#3a2217] rounded-full" />
                 <div className="w-1.5 h-1.5 bg-[#3a2217] rounded-full" />
               </div>
-              {/* Open smile with tongue */}
-              <div className="absolute bottom-2 w-2.5 h-2 bg-[#ef5767] rounded-b-full border border-[#3a2217] flex items-center justify-center">
-                <div className="w-1.5 h-1 bg-[#ffa4b0] rounded-b-full" />
-              </div>
+              <div className="absolute bottom-2.5 text-[9px] font-bold text-pink-500 leading-none">▾</div>
             </div>
-            <span className="text-[11px] font-bold text-slate-800 mt-1">一二</span>
+            <span className="text-[11px] font-bold text-slate-800 mt-1">布丁</span>
           </div>
         </div>
 

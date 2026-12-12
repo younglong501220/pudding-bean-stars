@@ -46,7 +46,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
     starsCollected: 0,
     totalStars: 10,
     rescueTimer: 0,
-    dialogText: '去找一二囉！🌟',
+    dialogText: '去找布丁囉！🌟',
     dialogTimer: 180,
   });
 
@@ -158,7 +158,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
     gameStateRef.current.totalStars = starsRef.current.length;
     gameStateRef.current.status = 'playing';
     gameStateRef.current.startTime = Date.now();
-    gameStateRef.current.dialogText = playerCharacter === 'bubu' ? '去找一二囉！🌟' : '去找布布囉！🌟';
+    gameStateRef.current.dialogText = playerCharacter === 'bean' ? '去找布丁囉！🌟' : '去找豆豆囉！🌟';
     gameStateRef.current.dialogTimer = 180;
 
     const p = playerRef.current;
@@ -329,16 +329,16 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
       keysRef.current.up = false;
     };
 
-    (window as unknown as { _bubuTouchLeft?: typeof onTouchLeft })._bubuTouchLeft = onTouchLeft;
-    (window as unknown as { _bubuTouchRight?: typeof onTouchRight })._bubuTouchRight = onTouchRight;
-    (window as unknown as { _bubuTouchJump?: typeof onTouchJump })._bubuTouchJump = onTouchJump;
-    (window as unknown as { _bubuTouchJumpEnd?: typeof onTouchJumpEnd })._bubuTouchJumpEnd = onTouchJumpEnd;
+    (window as unknown as { _starTouchLeft?: typeof onTouchLeft })._starTouchLeft = onTouchLeft;
+    (window as unknown as { _starTouchRight?: typeof onTouchRight })._starTouchRight = onTouchRight;
+    (window as unknown as { _starTouchJump?: typeof onTouchJump })._starTouchJump = onTouchJump;
+    (window as unknown as { _starTouchJumpEnd?: typeof onTouchJumpEnd })._starTouchJumpEnd = onTouchJumpEnd;
 
     return () => {
-      delete (window as unknown as { _bubuTouchLeft?: typeof onTouchLeft })._bubuTouchLeft;
-      delete (window as unknown as { _bubuTouchRight?: typeof onTouchRight })._bubuTouchRight;
-      delete (window as unknown as { _bubuTouchJump?: typeof onTouchJump })._bubuTouchJump;
-      delete (window as unknown as { _bubuTouchJumpEnd?: typeof onTouchJumpEnd })._bubuTouchJumpEnd;
+      delete (window as unknown as { _starTouchLeft?: typeof onTouchLeft })._starTouchLeft;
+      delete (window as unknown as { _starTouchRight?: typeof onTouchRight })._starTouchRight;
+      delete (window as unknown as { _starTouchJump?: typeof onTouchJump })._starTouchJump;
+      delete (window as unknown as { _starTouchJumpEnd?: typeof onTouchJumpEnd })._starTouchJumpEnd;
     };
   }, []);
 
@@ -356,53 +356,45 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
 
     let animationFrameId: number;
 
-    // 繪製布布 (溫暖奶茶色小棕熊 - 參照原版貼圖造型)
-    const drawBubu = (x: number, y: number, facing: number, squash: number, isBlinking: boolean, isMoving: boolean) => {
+    // 繪製豆豆 (原創小狸貓)
+    const drawTanuki = (x: number, y: number, facing: number, squash: number, isBlinking: boolean, isMoving: boolean) => {
       ctx.save();
       ctx.translate(x + 22, y + 20);
       ctx.scale(facing, 1);
       ctx.scale(1 / squash, squash);
 
-      const outlineColor = '#3a2217'; // 貼圖經典深黑棕色輪廓線
-      const furColor = '#cda387'; // 軟萌奶茶暖棕色
+      const outlineColor = '#3a2217'; // 深棕色輪廓線
+      const furColor = '#a9825c'; // 狸貓暖棕色
       const blushColor = '#f6b876'; // 經典圓潤暖金橘腮紅
-      const innerEarColor = '#b5856b';
+      const innerEarColor = '#5b4332';
 
       ctx.lineWidth = 2.2;
       ctx.strokeStyle = outlineColor;
       ctx.lineJoin = 'round';
       ctx.lineCap = 'round';
 
-      // 1. 小尾巴 (左後方圓球)
+      // 1. 蓬鬆條紋大尾巴 (左後方)
       ctx.fillStyle = furColor;
       ctx.beginPath();
-      ctx.arc(-22, 10, 5.5, 0, Math.PI * 2);
+      ctx.ellipse(-26, 6, 9, 6, -0.5, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
-
-      // 2. 圓圓耳朵 (兩側頂角)
-      // 左耳
-      ctx.fillStyle = furColor;
+      ctx.fillStyle = '#5b4332';
       ctx.beginPath();
-      ctx.arc(-15, -17, 7.5, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-      // 左耳內輪廓
-      ctx.fillStyle = innerEarColor;
-      ctx.beginPath();
-      ctx.arc(-15, -17, 4, 0, Math.PI * 2);
+      ctx.ellipse(-31, 3, 3, 4.5, -0.5, 0, Math.PI * 2);
       ctx.fill();
 
-      // 右耳
+      // 2. 尖尖狸貓耳朵
       ctx.fillStyle = furColor;
       ctx.beginPath();
-      ctx.arc(15, -17, 7.5, 0, Math.PI * 2);
+      ctx.moveTo(-20, -12); ctx.lineTo(-16, -27); ctx.lineTo(-6, -16); ctx.closePath();
+      ctx.moveTo(20, -12); ctx.lineTo(16, -27); ctx.lineTo(6, -16); ctx.closePath();
       ctx.fill();
       ctx.stroke();
-      // 右耳內輪廓
       ctx.fillStyle = innerEarColor;
       ctx.beginPath();
-      ctx.arc(15, -17, 4, 0, Math.PI * 2);
+      ctx.moveTo(-16, -15); ctx.lineTo(-15, -22); ctx.lineTo(-10, -16); ctx.closePath();
+      ctx.moveTo(16, -15); ctx.lineTo(15, -22); ctx.lineTo(10, -16); ctx.closePath();
       ctx.fill();
 
       // 3. 身體與圓滾滾大頭 (無縫圓潤穹形，無白色鼻子色塊)
@@ -412,7 +404,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
       ctx.fill();
       ctx.stroke();
 
-      // 4. 小熊胖腳 (跑步踏步微動)
+      // 4. 胖胖小腳 (跑步踏步微動)
       const walkOffset = isMoving ? Math.sin(Date.now() * 0.018) * 3 : 0;
       ctx.fillStyle = furColor;
       // 左腳
@@ -426,15 +418,19 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
       ctx.fill();
       ctx.stroke();
 
-      // 5. 布布標誌性大暖橘腮紅 (大而圓)
-      ctx.fillStyle = blushColor;
+      // 5. 狸貓黑眼罩與奶油色口鼻
+      ctx.fillStyle = '#5b4332';
       ctx.beginPath();
-      ctx.arc(-14, 5, 5.8, 0, Math.PI * 2);
-      ctx.arc(14, 5, 5.8, 0, Math.PI * 2);
+      ctx.ellipse(-9, 0, 7, 5, -0.2, 0, Math.PI * 2);
+      ctx.ellipse(9, 0, 7, 5, 0.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#f3e3c8';
+      ctx.beginPath();
+      ctx.ellipse(0, 7, 8, 5.5, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // 6. 經典純粹圓豆豆眼 (無反光白點，純粹簡約)
-      ctx.fillStyle = outlineColor;
+      // 6. 眼罩裡的亮眼睛
+      ctx.fillStyle = '#fdf6e3';
       if (isBlinking) {
         ctx.beginPath();
         ctx.arc(-8, 0, 2.5, 0.2, Math.PI * 0.8);
@@ -447,50 +443,59 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
         ctx.fill();
       }
 
-      // 7. 軟萌貓咪小嘴 (經典 :3 嘴形)
+      // 7. 黑鼻子與小嘴
+      ctx.fillStyle = '#2b1d14';
       ctx.beginPath();
-      ctx.arc(-2.2, 4.2, 2.3, 0.1, Math.PI * 0.95);
+      ctx.ellipse(0, 4.5, 2.6, 1.8, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(-2.2, 7.2, 2.3, 0.1, Math.PI * 0.95);
       ctx.stroke();
       ctx.beginPath();
-      ctx.arc(2.2, 4.2, 2.3, 0.05, Math.PI * 0.9);
+      ctx.arc(2.2, 7.2, 2.3, 0.05, Math.PI * 0.9);
       ctx.stroke();
 
       ctx.restore();
     };
 
-    // 繪製一二 (純白無黑眼圈小熊貓 - 參照原版貼圖造型)
-    const drawYier = (x: number, y: number, facing = 1, squash = 1, isBlinking = false, isWaving = false) => {
+    // 繪製布丁 (原創奶油兔)
+    const drawBunny = (x: number, y: number, facing = 1, squash = 1, isBlinking = false, isWaving = false) => {
       ctx.save();
       ctx.translate(x + 22, y + 20);
       ctx.scale(facing, 1);
       ctx.scale(1 / squash, squash);
 
-      const outlineColor = '#3a2217'; // 貼圖經典深黑棕色輪廓線
-      const earColor = '#2c1c14'; // 標誌性純黑深棕圓耳朵
-      const blushColor = '#f99fad'; // 標誌性粉嫩西瓜粉腮紅
+      const outlineColor = '#3a2217'; // 深棕色輪廓線
+      const earColor = '#fbcfe8'; // 粉紅內耳
+      const blushColor = '#fda4af'; // 粉嫩腮紅
 
       ctx.lineWidth = 2.2;
       ctx.strokeStyle = outlineColor;
       ctx.lineJoin = 'round';
       ctx.lineCap = 'round';
 
-      // 1. 純黑小尾巴 (左後方)
-      ctx.fillStyle = earColor;
+      // 1. 圓球小尾巴 (左後方)
+      ctx.fillStyle = '#fff8ec';
       ctx.beginPath();
       ctx.arc(-22, 10, 5.5, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
 
-      // 2. 純黑圓圓耳朵 (兩側頂角)
-      ctx.fillStyle = earColor;
+      // 2. 長長兔耳朵
+      ctx.fillStyle = '#fff8ec';
       ctx.beginPath();
-      ctx.arc(-15, -17, 7.5, 0, Math.PI * 2);
-      ctx.arc(15, -17, 7.5, 0, Math.PI * 2);
+      ctx.ellipse(-9, -30, 5.5, 14, -0.15, 0, Math.PI * 2);
+      ctx.ellipse(9, -30, 5.5, 14, 0.15, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
+      ctx.fillStyle = earColor;
+      ctx.beginPath();
+      ctx.ellipse(-9, -29, 2.5, 9, -0.15, 0, Math.PI * 2);
+      ctx.ellipse(9, -29, 2.5, 9, 0.15, 0, Math.PI * 2);
+      ctx.fill();
 
-      // 3. 純白圓胖頭身 (無大黑眼圈，滿滿牛奶白)
-      ctx.fillStyle = '#ffffff';
+      // 3. 奶油色圓胖頭身
+      ctx.fillStyle = '#fff8ec';
       ctx.beginPath();
       ctx.roundRect(-22, -18, 44, 38, 19);
       ctx.fill();
@@ -507,14 +512,14 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
       ctx.fill();
       ctx.stroke();
 
-      // 5. 一二標誌性粉嫩大腮紅 (大而圓)
+      // 5. 粉嫩腮紅
       ctx.fillStyle = blushColor;
       ctx.beginPath();
       ctx.arc(-14, 5, 5.8, 0, Math.PI * 2);
       ctx.arc(14, 5, 5.8, 0, Math.PI * 2);
       ctx.fill();
 
-      // 6. 經典純粹圓豆豆眼 (白臉上的純黑小圓點)
+      // 6. 圓豆豆眼
       ctx.fillStyle = outlineColor;
       if (isBlinking) {
         ctx.beginPath();
@@ -528,25 +533,22 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
         ctx.fill();
       }
 
-      // 7. 開心吐舌小嘴 (貼圖招牌張嘴吐舌表情)
-      ctx.fillStyle = '#ef5767';
+      // 7. 粉紅小鼻子與微笑
+      ctx.fillStyle = '#f472b6';
       ctx.beginPath();
-      ctx.arc(0, 3.5, 3.8, 0.1, Math.PI * 0.9);
+      ctx.moveTo(-2.5, 3); ctx.lineTo(2.5, 3); ctx.lineTo(0, 5.5); ctx.closePath();
       ctx.fill();
+      ctx.beginPath();
+      ctx.arc(0, 6, 3, 0.2, Math.PI - 0.2);
       ctx.stroke();
-      // 舌頭亮粉色小弧度
-      ctx.fillStyle = '#ffa4b0';
-      ctx.beginPath();
-      ctx.arc(0, 5.2, 2.3, 0, Math.PI);
-      ctx.fill();
 
-      // 8. 頂峰守候揮舞的小白爪
+      // 8. 頂峰守候揮舞的小爪
       if (isWaving) {
         const waveAngle = Math.sin(Date.now() * 0.008) * 0.35 - 0.4;
         ctx.save();
         ctx.translate(18, 0);
         ctx.rotate(waveAngle);
-        ctx.fillStyle = '#ffffff';
+        ctx.fillStyle = '#fff8ec';
         ctx.beginPath();
         ctx.ellipse(0, -6, 5, 7, 0, 0, Math.PI * 2);
         ctx.fill();
@@ -730,7 +732,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
               spawnSparkles(star.x, star.y, 14, '#ffeaa7');
               onStarUpdateRef.current(game.starsCollected, starsRef.current.length);
 
-              const encouragement = ['好棒喔！⭐', '抓住星星了！✨', '一二在等我呢～', '摘下最亮的星！', '真厲害～🌟'];
+              const encouragement = ['好棒喔！⭐', '抓住星星了！✨', '布丁在等我呢～', '摘下最亮的星！', '真厲害～🌟'];
               game.dialogText = encouragement[game.starsCollected % encouragement.length];
               game.dialogTimer = 110;
             }
@@ -903,10 +905,10 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
       });
 
       // Render partner waiting at the summit
-      if (playerCharacter === 'bubu') {
-        drawYier(200, -500, -1, 1, false, true);
+      if (playerCharacter === 'bean') {
+        drawBunny(200, -500, -1, 1, false, true);
       } else {
-        drawBubu(200, -500, -1, 1, false, false);
+        drawTanuki(200, -500, -1, 1, false, false);
       }
 
       // Floating heart near partner
@@ -945,10 +947,10 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
 
       // Render Player Character
       const isPlayerMoving = Math.abs(p.vx) > 0.5;
-      if (playerCharacter === 'bubu') {
-        drawBubu(p.x, p.y, p.facing, p.squash, p.isBlinking, isPlayerMoving);
+      if (playerCharacter === 'bean') {
+        drawTanuki(p.x, p.y, p.facing, p.squash, p.isBlinking, isPlayerMoving);
       } else {
-        drawYier(p.x, p.y, p.facing, p.squash, p.isBlinking, false);
+        drawBunny(p.x, p.y, p.facing, p.squash, p.isBlinking, false);
       }
 
       // Speech bubble
