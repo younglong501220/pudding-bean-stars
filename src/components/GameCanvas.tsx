@@ -995,7 +995,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
   }, [playerCharacter]);
 
   return (
-    <div className="relative w-full max-w-[420px] aspect-[2/3] max-h-[80vh] mx-auto rounded-3xl overflow-hidden shadow-2xl border-4 border-white/80 bg-slate-900/10 backdrop-blur-sm">
+    <div data-lf="frame" className="relative w-full max-w-[420px] aspect-[2/3] max-h-[80vh] mx-auto rounded-3xl overflow-hidden shadow-2xl border-4 border-white/80 bg-slate-900/10 backdrop-blur-sm">
       <canvas
         ref={canvasRef}
         width={400}

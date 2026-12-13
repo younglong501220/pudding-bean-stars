@@ -80,7 +80,7 @@ export default function App() {
       <div className="fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-2xl h-80 bg-gradient-to-b from-amber-100/40 via-pink-100/20 to-transparent pointer-events-none -z-10" />
 
       {/* Top Bar (Strict 3-Zone Contract) */}
-      <header className="w-full max-w-4xl mx-auto px-4 py-2.5 flex items-center justify-between border-b border-[#eedecb] shrink-0">
+      <header data-fit="keep" className="w-full max-w-4xl mx-auto px-4 py-2.5 flex items-center justify-between border-b border-[#eedecb] shrink-0">
         {/* Zone 1: Single text element wordmark */}
         <div className="flex items-center gap-2">
           <span className="text-base sm:text-lg font-extrabold tracking-tight text-[#5c4033] whitespace-nowrap">
@@ -177,7 +177,7 @@ export default function App() {
       </header>
 
       {/* Mobile Top Sub-bar for Stars & Altitude */}
-      <div className="sm:hidden w-full max-w-[420px] mx-auto px-4 py-1.5 flex items-center justify-between text-xs text-[#7c6355]">
+      <div data-fit="keep" className="sm:hidden w-full max-w-[420px] mx-auto px-4 py-1.5 flex items-center justify-between text-xs text-[#7c6355]">
         <div className="flex items-center gap-1 font-bold text-amber-900">
           <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-400" />
           <span>{starsCollected} / {totalStars}</span>
@@ -189,6 +189,8 @@ export default function App() {
 
       {/* Main Game Arena */}
       <main className="flex-1 flex flex-col items-center justify-center p-2 sm:p-4 max-w-2xl mx-auto w-full">
+        {/* 手機直向：遊戲畫面＋觸控按鈕一起縮放到一屏內 */}
+        <div data-fit="block" className="w-full flex flex-col items-center">
         {/* Game Canvas Container */}
         <GameCanvas
           key={gameKey}
@@ -202,9 +204,10 @@ export default function App() {
 
         {/* Touch Controls for Mobile / Tablet */}
         <TouchControls />
+        </div>
 
         {/* Desktop Hint */}
-        <div className="hidden sm:flex items-center gap-2 mt-3 text-xs text-[#8c7365] font-medium select-none bg-white/60 px-4 py-1.5 rounded-full border border-amber-200/50 shadow-xs">
+        <div data-lf="hide" className="hidden sm:flex items-center gap-2 mt-3 text-xs text-[#8c7365] font-medium select-none bg-white/60 px-4 py-1.5 rounded-full border border-amber-200/50 shadow-xs">
           <span>🎮 操作：[A/D] 或 [←/→] 移動</span>
           <span>·</span>
           <span className="font-bold text-amber-900">✨ [空白鍵/W/↑] 跳躍（支援二段跳、長按連續跳）</span>

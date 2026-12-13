@@ -49,7 +49,7 @@ export const TouchControls: React.FC = () => {
   };
 
   return (
-    <div className="w-full max-w-[420px] mx-auto px-4 mt-3 flex items-center justify-between pointer-events-auto select-none touch-none">
+    <div data-lf="controls" className="w-full max-w-[420px] mx-auto px-4 mt-3 flex items-center justify-between pointer-events-auto select-none touch-none">
       {/* Left / Right D-Pad Buttons */}
       <div className="flex items-center gap-3">
         <button
